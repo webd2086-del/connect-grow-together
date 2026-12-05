@@ -3,7 +3,6 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { Mail } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
-import { lovable } from "@/integrations/lovable/index";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -24,10 +23,9 @@ export const Route = createFileRoute("/auth")({
 
 function AuthPage() {
   const navigate = useNavigate();
-  const [mode, setMode] = React.useState<"signin" | "signup">("signin");
-  const [email, setEmail] = React.useState("");
   const [password, setPassword] = React.useState("");
   const [busy, setBusy] = React.useState(false);
+  const [resetBusy, setResetBusy] = React.useState(false);
 
   React.useEffect(() => {
     void supabase.auth.getSession().then(({ data }) => {
@@ -35,28 +33,12 @@ function AuthPage() {
     });
   }, [navigate]);
 
-  const submit = async (e: React.FormEvent) => {
+  const unlock = async (e: React.FormEvent) => {
     e.preventDefault();
     setBusy(true);
     try {
-      if (mode === "signup") {
-        const { data, error } = await supabase.auth.signUp({
-          email,
-          password,
-          options: { emailRedirectTo: window.location.origin },
-        });
-        if (error) throw error;
-        if (!data.session) {
-          toast.success("Account created", {
-            description: "Check your inbox and confirm your email to sign in.",
-          });
-          return;
-        }
-        toast.success("Account created", { description: "You're signed in." });
-      } else {
-        const { error } = await supabase.auth.signInWithPassword({ email, password });
-        if (error) throw error;
-      }
+      const { error } = await supabase.auth.signInWithPassword({ email: WORKSPACE_EMAIL, password });
+      if (error) throw error;
       await navigate({ to: "/" });
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Authentication failed");
@@ -65,37 +47,22 @@ function AuthPage() {
     }
   };
 
-  const google = async () => {
-    // Outside Lovable hosting (e.g. localhost), use the database's own Google sign-in.
-    const onLovable = /lovable\.app$|lovableproject\.com$|lovable\.dev$/.test(window.location.hostname);
-    if (!onLovable) {
-      const { error } = await supabase.auth.signInWithOAuth({ provider: "google", options: { redirectTo: window.location.origin } });
-      if (error) toast.error("Google sign-in isn't set up for this environment — use email and password.");
-      return;
-    }
-    const result = await lovable.auth.signInWithOAuth("google", { redirect_uri: window.location.origin });
-    if (result.error) {
-      toast.error("Google sign-in failed");
-      return;
-    }
-    if (result.redirected) return;
-    await navigate({ to: "/" });
-  };
-
-  const unlock = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setBusy(true);
+  const requestPasswordReset = async () => {
+    setResetBusy(true);
     try {
-      const { error } = await supabase.auth.signInWithPassword({ email: WORKSPACE_EMAIL, password });
-      if (error) throw new Error("Incorrect password");
-      await navigate({ to: "/" });
+      const { error } = await supabase.auth.resetPasswordForEmail(WORKSPACE_EMAIL, {
+        redirectTo: `${window.location.origin}/reset-password`,
+      });
+      if (error) throw error;
+      toast.success("Password reset link sent", {
+        description: `Check the workspace email, ${WORKSPACE_EMAIL}.`,
+      });
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Incorrect password");
+      toast.error(err instanceof Error ? err.message : "Could not send a password reset link.");
     } finally {
-      setBusy(false);
+      setResetBusy(false);
     }
   };
-  void submit; void google; void mode; void setMode; void email; void setEmail;
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -114,6 +81,9 @@ function AuthPage() {
           </div>
           <Button type="submit" className="w-full" disabled={busy}>
             Enter
+          </Button>
+          <Button type="button" variant="link" className="w-full" onClick={requestPasswordReset} disabled={resetBusy}>
+            {resetBusy ? "Sending reset link…" : "Forgot password?"}
           </Button>
         </form>
       </div>
