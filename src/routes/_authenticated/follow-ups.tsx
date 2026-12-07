@@ -16,6 +16,8 @@ export const Route = createFileRoute("/_authenticated/follow-ups")({
       { name: "description", content: "Sequenced follow-ups that never fire at prospects who already replied." },
       { property: "og:title", content: "Follow-ups — OutreachOS" },
       { property: "og:description", content: "Due today, overdue and upcoming follow-ups in one queue." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: FollowUpsPage,

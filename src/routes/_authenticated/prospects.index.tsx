@@ -27,6 +27,8 @@ export const Route = createFileRoute("/_authenticated/prospects/")({
       { name: "description", content: "Search, filter and segment every company and contact in your outreach database." },
       { property: "og:title", content: "Prospects — OutreachOS" },
       { property: "og:description", content: "Your full prospect database with statuses, categories and history." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: ProspectsPage,

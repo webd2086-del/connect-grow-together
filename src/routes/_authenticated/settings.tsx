@@ -15,6 +15,8 @@ export const Route = createFileRoute("/_authenticated/settings")({
       { name: "description", content: "Manage workspace profile, outreach categories, sending defaults and integrations." },
       { property: "og:title", content: "Settings — OutreachOS" },
       { property: "og:description", content: "Categories, purposes, sending rules and email provider integrations." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: SettingsPage,

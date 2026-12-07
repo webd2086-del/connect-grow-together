@@ -15,6 +15,8 @@ export const Route = createFileRoute("/_authenticated/import")({
       { name: "description", content: "Upload a CSV, preview rows, catch invalid emails and duplicates, then import." },
       { property: "og:title", content: "Import prospects — OutreachOS" },
       { property: "og:description", content: "Bring a list of companies into your outreach database in seconds." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: ImportPage,

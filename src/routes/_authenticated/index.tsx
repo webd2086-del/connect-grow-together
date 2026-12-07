@@ -35,6 +35,8 @@ export const Route = createFileRoute("/_authenticated/")({
       },
       { property: "og:title", content: "Overview — OutreachOS" },
       { property: "og:description", content: "Live outreach performance across every campaign and category." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Overview,

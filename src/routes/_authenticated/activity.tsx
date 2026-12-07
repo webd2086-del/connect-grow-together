@@ -24,6 +24,8 @@ export const Route = createFileRoute("/_authenticated/activity")({
       { name: "description", content: "A complete audit log of sends, opens, replies, follow-ups and campaign changes." },
       { property: "og:title", content: "Activity — OutreachOS" },
       { property: "og:description", content: "Every event in your outreach workspace, filterable by type and category." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: ActivityPage,

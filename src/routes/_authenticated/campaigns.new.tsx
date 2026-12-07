@@ -21,6 +21,8 @@ export const Route = createFileRoute("/_authenticated/campaigns/new")({
       { name: "description", content: "Build a campaign: choose a purpose, compose a personalised email, review duplicates and schedule sending." },
       { property: "og:title", content: "New campaign — OutreachOS" },
       { property: "og:description", content: "Compose, personalise, de-duplicate and schedule outreach in four steps." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: NewCampaign,

@@ -24,6 +24,8 @@ export const Route = createFileRoute("/_authenticated/campaigns/$campaignId")({
       { name: "description", content: "Sending progress, per-recipient delivery state, replies and follow-ups for this campaign." },
       { property: "og:title", content: "Campaign detail — OutreachOS" },
       { property: "og:description", content: "Track every recipient of this outreach campaign in real time." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: CampaignDetail,

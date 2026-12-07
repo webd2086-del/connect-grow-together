@@ -24,6 +24,8 @@ export const Route = createFileRoute("/_authenticated/analytics")({
       { name: "description", content: "Delivery, open, reply and conversion rates with funnels and category comparisons." },
       { property: "og:title", content: "Analytics — OutreachOS" },
       { property: "og:description", content: "See which campaigns and categories actually produce clients." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: AnalyticsPage,

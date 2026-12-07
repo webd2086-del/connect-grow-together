@@ -27,6 +27,8 @@ export const Route = createFileRoute("/_authenticated/accounts")({
       { name: "description", content: "Connect Gmail and Outlook accounts, set daily sending limits and monitor synchronisation." },
       { property: "og:title", content: "Email Accounts — OutreachOS" },
       { property: "og:description", content: "One sender per business, with limits, sync status and category routing." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: AccountsPage,

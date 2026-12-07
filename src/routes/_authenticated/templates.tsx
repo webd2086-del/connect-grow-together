@@ -25,6 +25,8 @@ export const Route = createFileRoute("/_authenticated/templates")({
       { name: "description", content: "A reusable email template library with usage, reply rate and conversion stats." },
       { property: "og:title", content: "Templates — OutreachOS" },
       { property: "og:description", content: "See which outreach templates actually produce replies and clients." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: TemplatesPage,

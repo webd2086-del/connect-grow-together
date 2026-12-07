@@ -37,6 +37,8 @@ export const Route = createFileRoute("/_authenticated/prospects/$prospectId")({
       { name: "description", content: "Full company profile with contact details and a chronological outreach timeline." },
       { property: "og:title", content: "Prospect profile — OutreachOS" },
       { property: "og:description", content: "Every email, open, reply and follow-up for this company in one view." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: ProspectProfile,
